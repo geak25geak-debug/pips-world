@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pip's World — FunBerry</title>
+<meta name="claude:search" content="Pip's World is a playful site for toddlers and preschoolers starring Pip the Squirrel from FunBerry World. Children tap through read-aloud picture stories, color simple pictures by tapping, and play a find-Pip hide and seek game. Warm, bright, big buttons, no ads and no data collected.">
+<meta name="description" content="Read-aloud stories, coloring and hide and seek with Pip the Squirrel. For ages 1-5. No ads, no tracking.">
+<style>
+:root{--bg:#fff4e2;--ink:#4a2c12;--or:#e8772e;--card:#ffffff;--soft:#ffe3c2}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.4 ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:24px;min-height:64px;min-width:64px;touch-action:manipulation}
+button:focus-visible{outline:4px solid #2b6cb0;outline-offset:3px}
+.v{display:none;max-width:920px;margin:0 auto;padding:12px 14px 28px}.v.on{display:block}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bar h1{flex:1;margin:0;font-size:28px;color:var(--or)}
+.ib{background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:26px;padding:0 14px}
+.ib svg{width:30px;height:30px}
+.stars{background:#fff0c2;padding:0 16px;display:flex;align-items:center;gap:6px;border-radius:24px;min-height:64px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:18px;min-height:220px;font-size:26px;font-weight:700;text-align:left;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.tile span{position:relative;background:rgba(255,255,255,.88);padding:6px 14px;border-radius:16px}
+.tile svg{width:60px;height:60px;position:relative;margin-bottom:auto}
+.hero{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;background:var(--card);border-radius:28px;padding:14px;margin-bottom:14px}
+.hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:5px solid var(--soft)}
+.hero p{margin:0;font-size:24px;font-weight:700}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.book{background:var(--card);padding:10px;display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:19px;text-align:center}
+.book img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+.read{display:flex;flex-direction:column;align-items:center;gap:12px}
+.read img{height:min(62vh,720px);max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:26px;box-shadow:0 6px 0 rgba(0,0,0,.08);cursor:pointer;background:#f2d9b8}
+.read p{font-size:28px;font-weight:700;text-align:center;margin:0;max-width:640px;min-height:2.8em}
+.nav{display:flex;gap:16px;align-items:center}
+.nav button{background:var(--or);color:#fff;font-size:34px;width:96px}
+.nav button[disabled]{opacity:.3}
+.dots{display:flex;gap:8px}.dots i{width:14px;height:14px;border-radius:50%;background:#f0cfa6}.dots i.on{background:var(--or)}
+.end{text-align:center;padding:20px}.end img{width:min(70vw,320px);border-radius:28px}
+.end h2{font-size:40px;margin:10px 0;color:var(--or)}
+.big{background:var(--or);color:#fff;font-size:26px;font-weight:700;padding:0 30px;margin:6px}
+.big.alt{background:var(--soft);color:var(--ink)}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cgrid button{background:#fff;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700}
+.cgrid svg{width:100%;max-width:220px;height:auto}
+.paint{display:grid;grid-template-columns:1fr 110px;gap:14px;align-items:start}
+.paint .pic{background:#fff;border-radius:28px;padding:10px}
+.paint .pic svg{width:100%;height:auto;display:block;max-height:70vh}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pal button{border-radius:50%;width:48px;height:48px;min-width:48px;min-height:48px;border:4px solid #fff;box-shadow:0 0 0 2px #e6c9a6}
+.pal button.sel{box-shadow:0 0 0 5px var(--ink)}
+.z{cursor:pointer;stroke:#3a2a1e;stroke-width:5;stroke-linejoin:round}
+.field{position:relative;background:linear-gradient(#bfe6ff 0 55%,#c8eaa8 55% 100%);border-radius:30px;height:min(62vh,560px);overflow:hidden}
+.spot{position:absolute;width:var(--w,20%);aspect-ratio:1;background:none;padding:0;min-height:0}
+.spot .bush{position:absolute;inset:18% 0 0 0;border-radius:50% 50% 40% 40%;z-index:2}
+.spot img{position:absolute;left:18%;width:64%;border-radius:50%;top:4%;z-index:1;transition:top .4s}
+.spot.found img{top:-30%;z-index:3}
+.spot.found .bush{transform:translateY(40%);transition:transform .4s}
+.wig{animation:w .4s}
+@keyframes w{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.msg{text-align:center;font-size:30px;font-weight:700;min-height:1.5em;margin:12px 0}
+.lv{text-align:center;font-size:22px}
+.gate{max-width:520px;margin:40px auto;text-align:center;background:#fff;border-radius:30px;padding:24px}
+.hold{background:var(--soft);font-size:22px;font-weight:700;width:100%;position:relative;overflow:hidden}
+.hold b{position:absolute;left:0;top:0;bottom:0;width:0;background:#f6c48c}
+.hold span{position:relative}
+.ans{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.ans button{background:var(--soft);font-size:28px;font-weight:700}
+.parent{max-width:640px;margin:0 auto;background:#fff;border-radius:30px;padding:24px;font-size:18px;line-height:1.6;-webkit-user-select:text;user-select:text}
+.parent a{color:#b4501a;font-weight:700}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:14px;height:14px;border-radius:3px;animation:f 1.6s linear forwards}
+@keyframes f{to{transform:translateY(110vh) rotate(540deg)}}
+@media (max-width:640px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}.paint{grid-template-columns:1fr}.pal{grid-template-columns:repeat(8,1fr)}.pal button{width:100%;height:auto;aspect-ratio:1;min-width:0}.tile{min-height:140px;font-size:22px}.bar h1{font-size:22px}.read p{font-size:24px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar" id="top">
+  <button class="ib" id="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+  <h1>Pip's World</h1>
+  <div class="stars" aria-label="Stars"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#f5b301" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z"/></svg><span id="sc">0</span></div>
+  <button class="ib" id="snd" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wave" d="M17 8a5 5 0 0 1 0 8"/></svg></button>
+</div>
+
+<section class="v on" id="v-home">
+  <div class="hero"><img src="img/pip-yuz.jpg" alt="Pip the Squirrel"><p>Hi! I'm Pip.<br>What shall we play?</p></div>
+  <div class="tiles">
+    <button class="tile" data-go="stories" style="background-image:url(img/s1-6.jpg)"><span>Stories</span></button>
+    <button class="tile" data-go="color" style="background:#ffd9e2"><svg viewBox="0 0 24 24" fill="none" stroke="#b03a5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21v-4a4 4 0 1 1 4 4z"/><path d="M21 3A16 16 0 0 0 8.2 13.2"/><path d="M21 3a16 16 0 0 1-10.2 12.8"/></svg><span>Coloring</span></button>
+    <button class="tile" data-go="find" style="background-image:url(img/s2-4.jpg)"><span>Find Pip</span></button>
+    <button class="tile" data-go="gate" style="background:#e2f0ff"><svg viewBox="0 0 24 24" fill="none" stroke="#2b5a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Grown-ups</span></button>
+  </div>
+</section>
+
+<section class="v" id="v-stories"><div class="list" id="books"></div></section>
+
+<section class="v" id="v-read">
+  <div class="read" id="reader">
+    <img id="pimg" alt="">
+    <p id="ptxt" aria-live="polite"></p>
+    <div class="dots" id="dots"></div>
+    <div class="nav"><button id="prev" aria-label="Back">&#8592;</button><button id="again" aria-label="Read again" style="background:var(--soft);color:var(--ink);font-size:26px">&#8635;</button><button id="next" aria-label="Next">&#8594;</button></div>
+  </div>
+  <div class="end" id="end" hidden>
+    <img src="img/yay.jpg" alt="Pip is happy">
+    <h2>The end! You got a star!</h2>
+    <button class="big" id="more">More stories</button><button class="big alt" id="rere">Read again</button>
+  </div>
+</section>
+
+<section class="v" id="v-color"><div class="cgrid" id="pics"></div></section>
+
+<section class="v" id="v-paint">
+  <div class="paint">
+    <div class="pic" id="canvas"></div>
+    <div>
+      <div class="pal" id="pal"></div>
+      <button class="big" id="done" style="width:100%;margin:12px 0 0">Done!</button>
+      <button class="big alt" id="clear" style="width:100%">Clear</button>
+    </div>
+  </div>
+</section>
+
+<section class="v" id="v-find">
+  <div class="lv" id="lv"></div>
+  <div class="msg" id="fmsg" aria-live="polite">Where is Pip? Tap a bush!</div>
+  <div class="field" id="field"></div>
+</section>
+
+<section class="v" id="v-gate">
+  <div class="gate">
+    <h2 style="margin-top:0">For grown-ups</h2>
+    <p id="gq">Press and hold the button for 3 seconds.</p>
+    <button class="hold" id="hold"><b id="hb"></b><span>Hold me</span></button>
+    <div class="ans" id="ans" hidden></div>
+  </div>
+</section>
+
+<section class="v" id="v-parent">
+  <div class="parent">
+    <h2 style="margin-top:0">Hello, grown-ups!</h2>
+    <p>Pip's World is a small, free play space from the YouTube channel <b>FunBerry World</b>, made for children aged 1 to 5.</p>
+    <p><b>Safe by design:</b> no ads, no sign-up, no cookies, no tracking and no data is collected. Stars are kept only on this device. Stories are read aloud by your device's own voice.</p>
+    <p>Watch Pip's cartoons on YouTube: <a href="https://www.youtube.com/@akut256" target="_blank" rel="noopener">youtube.com/@akut256</a></p>
+    <p>Tip: turn on your device's child lock or guided access before handing it over.</p>
+    <button class="big" data-go="home">Back to Pip</button>
+  </div>
+</section>
+
+<div class="conf" id="conf"></div>
+
+<script>
+{
+const S=[
+ {t:"Pip's Snowman",p:[["s1-1","Look! It is snowing. Pip rolls a little snowball."],["s1-2","Roll, roll, roll! The snowball gets BIG."],["s1-3","Pip makes a snowman. Here is a carrot nose!"],["s1-4","Now Pip skates on the ice. Wheee!"],["s1-5","Flop! Pip makes a snow angel."],["s1-6","Snowflakes dance all around. What a happy snowy day!"]]},
+ {t:"Pip's Present",p:[["s2-1","Pip finds a little box. Who is it for?"],["s2-2","Pip wraps it in red paper. Fold, fold, tape!"],["s2-3","Now a big red ribbon. Oops, so much ribbon!"],["s2-4","Surprise! Pip is in the present too!"],["s2-5","Pip gives Puppy a big, warm hug."],["s2-6","And a hug for Hedgehog. The best present is a friend!"]]},
+ {t:"Pip's Starry Night",p:[["s3-1","The moon is up. Pip has a picnic under the stars."],["s3-2","Little fireflies glow. Look, they make a heart!"],["s3-3","Elephant lifts Pip up high to say hello to the moon."],["s3-4","Yawn! It is time for bed. Pip puts on cozy pajamas."],["s3-5","Brush, brush, brush. Bubbles everywhere!"],["s3-6","Pip hugs a little bunny. Goodnight, Pip. Goodnight, you!"]]}
+];
+const C=[
+ {t:"Snowman",s:'<rect class="z" x="0" y="230" width="300" height="70"/><circle class="z" cx="150" cy="200" r="62"/><circle class="z" cx="150" cy="112" r="44"/><rect class="z" x="112" y="38" width="76" height="34" rx="4"/><rect class="z" x="98" y="68" width="104" height="14" rx="4"/><path class="z" d="M150 112 L186 120 L150 126 Z"/><path class="z" d="M108 150 Q150 166 192 150 L190 166 Q150 180 110 166 Z"/><circle cx="136" cy="102" r="5" fill="#3a2a1e"/><circle cx="164" cy="102" r="5" fill="#3a2a1e"/>'},
+ {t:"Present",s:'<rect class="z" x="0" y="0" width="300" height="300"/><rect class="z" x="60" y="130" width="180" height="140" rx="6"/><rect class="z" x="48" y="100" width="204" height="40" rx="6"/><rect class="z" x="136" y="100" width="28" height="170"/><path class="z" d="M150 100 C110 50 70 70 100 100 Z"/><path class="z" d="M150 100 C190 50 230 70 200 100 Z"/>'},
+ {t:"Night sky",s:'<rect class="z" x="0" y="0" width="300" height="300"/><circle class="z" cx="210" cy="80" r="42"/><path class="z" d="M70 50 l9 19 21 2 -16 14 5 21 -19 -11 -19 11 5 -21 -16 -14 21 -2z"/><path class="z" d="M140 130 l7 14 15 2 -11 10 3 15 -14 -8 -14 8 3 -15 -11 -10 15 -2z"/><path class="z" d="M0 240 Q80 190 160 230 T300 220 L300 300 L0 300 Z"/>'},
+ {t:"Acorn",s:'<rect class="z" x="0" y="0" width="300" height="300"/><circle class="z" cx="245" cy="55" r="32"/><path class="z" d="M95 120 Q150 85 205 120 L205 140 L95 140 Z"/><path class="z" d="M100 140 L200 140 Q200 240 150 262 Q100 240 100 140 Z"/><rect class="z" x="143" y="92" width="14" height="22" rx="5"/><path class="z" d="M30 250 Q40 190 95 200 Q80 255 30 250 Z"/>'}
+];
+const COL=["#e74c3c","#f39c12","#f7dc3c","#5cc157","#3aa0e8","#7d5cd6","#f48fb1","#8d5a2b","#ffffff","#3a2a1e"];
+const $=id=>document.getElementById(id);
+let sound=true,stars=0,cur=0,pg=0,col=COL[0],lvl=0;
+try{stars=+localStorage.getItem("pipStars")||0;sound=localStorage.getItem("pipSound")!=="0"}catch(e){}
+const setStars=()=>{$("sc").textContent=stars;try{localStorage.setItem("pipStars",stars)}catch(e){}};
+const setSnd=()=>{$("snd").setAttribute("aria-pressed",sound);$("snd").setAttribute("aria-label",sound?"Sound on":"Sound off");$("wave").style.display=sound?"":"none";try{localStorage.setItem("pipSound",sound?"1":"0")}catch(e){}};
+setStars();setSnd();
+const say=t=>{if(!sound||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}};
+const quiet=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const show=v=>{quiet();document.querySelectorAll(".v").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));scrollTo(0,0);if(v==="find")startFind(0);if(v==="gate")resetGate()};
+const party=()=>{stars++;setStars();if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=$("conf");c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${COL[i%8]};animation-delay:${Math.random()*.5}s"></i>`).join("");setTimeout(()=>c.innerHTML="",2300)};
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)show(g.dataset.go)});
+$("home").onclick=()=>show("home");
+$("snd").onclick=()=>{sound=!sound;setSnd();if(!sound)quiet()};
+
+$("books").innerHTML=S.map((b,i)=>`<button class="book" data-b="${i}"><img src="img/${b.p[0][0]}.jpg" alt=""><span>${b.t}</span></button>`).join("");
+$("books").onclick=e=>{const b=e.target.closest("[data-b]");if(b){cur=+b.dataset.b;pg=0;$("end").hidden=true;$("reader").hidden=false;show("read");page()}};
+const page=()=>{const p=S[cur].p[pg];$("pimg").src="img/"+p[0]+".jpg";$("pimg").alt=p[1];$("ptxt").textContent=p[1];$("dots").innerHTML=S[cur].p.map((_,i)=>`<i class="${i===pg?"on":""}"></i>`).join("");$("prev").disabled=pg===0;say(p[1])};
+const next=()=>{if(pg<S[cur].p.length-1){pg++;page()}else{$("reader").hidden=true;$("end").hidden=false;party();say("The end! You got a star!")}};
+$("next").onclick=next;$("pimg").onclick=next;
+$("prev").onclick=()=>{if(pg>0){pg--;page()}};
+$("again").onclick=()=>say(S[cur].p[pg][1]);
+$("more").onclick=()=>show("stories");
+$("rere").onclick=()=>{pg=0;$("end").hidden=true;$("reader").hidden=false;page()};
+
+const svg=(s,id)=>`<svg viewBox="0 0 300 300" ${id?`id="${id}"`:""} role="img" aria-label="Picture to color"><g fill="#fff">${s}</g></svg>`;
+$("pics").innerHTML=C.map((c,i)=>`<button data-c="${i}">${svg(c.s)}<span>${c.t}</span></button>`).join("");
+$("pics").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;$("canvas").innerHTML=svg(C[+b.dataset.c].s,"art");show("paint");say("Pick a color, then tap the picture!")};
+$("pal").innerHTML=COL.map((c,i)=>`<button style="background:${c}" data-k="${c}" aria-label="Color ${i+1}" class="${i?"":"sel"}"></button>`).join("");
+$("pal").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;col=b.dataset.k;$("pal").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))};
+$("canvas").onclick=e=>{const z=e.target.closest(".z");if(z)z.setAttribute("fill",col)};
+$("clear").onclick=()=>$("canvas").querySelectorAll(".z").forEach(z=>z.setAttribute("fill","#fff"));
+$("done").onclick=()=>{party();say("Beautiful! You got a star!")};
+
+const LV=[3,5,8],BUSH=["#4caf50","#3f9a45","#66bb6a","#2e7d32","#58b15c","#43a047","#7cc576","#388e3c"];
+let hide=-1,busy=false;
+function startFind(l){lvl=l;busy=false;const n=LV[l];hide=Math.floor(Math.random()*n);$("lv").textContent="Level "+(l+1)+" of 3";$("fmsg").textContent="Where is Pip? Tap a bush!";
+ const ph=innerWidth<640,w=ph?28:20,cols=n<=3?3:(ph?3:4),rows=Math.ceil(n/cols),ys=rows===1?[50]:rows===2?(ph?[42,64]:[34,60]):[32,52,72];
+ $("field").style.setProperty("--w",w+"%");
+ $("field").innerHTML=Array.from({length:n},(_,i)=>{const c=i%cols,r=Math.floor(i/cols);let x=(c+.5)*(100/cols)-w/2+(r%2?2:-2);x=Math.max(0,Math.min(100-w,x));return `<button class="spot" data-s="${i}" style="left:${x}%;top:${ys[r]}%" aria-label="Bush ${i+1}">${i===hide?'<img src="img/pip-yuz.jpg" alt="">':""}<span class="bush" style="background:${BUSH[i%8]}"></span></button>`}).join("");
+ say("Where is Pip? Tap a bush!")}
+$("field").onclick=e=>{const b=e.target.closest(".spot");if(!b||busy)return;
+ if(+b.dataset.s===hide){busy=true;b.classList.add("found");$("fmsg").textContent="You found Pip!";party();say("You found me!");setTimeout(()=>{if(lvl<2)startFind(lvl+1);else{$("fmsg").textContent="You found Pip every time! Play again?";$("field").innerHTML='<button class="big" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)" id="fa">Play again</button>';$("fa").onclick=()=>startFind(0)}},1800)}
+ else{b.classList.remove("wig");void b.offsetWidth;b.classList.add("wig");say("Not here! Try again.")}};
+
+let ht=null,t0=0,qa=0;
+function resetGate(){$("gq").textContent="Press and hold the button for 3 seconds.";$("hold").hidden=false;$("ans").hidden=true;$("hb").style.width="0"}
+const holdStart=e=>{e.preventDefault();t0=Date.now();clearInterval(ht);ht=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/3000);$("hb").style.width=p*100+"%";if(p>=1){clearInterval(ht);ask()}},50)};
+const holdEnd=()=>{clearInterval(ht);if($("ans").hidden)$("hb").style.width="0"};
+$("hold").addEventListener("pointerdown",holdStart);["pointerup","pointerleave","pointercancel"].forEach(x=>$("hold").addEventListener(x,holdEnd));
+$("hold").addEventListener("contextmenu",e=>e.preventDefault());
+function ask(){const a=3+Math.floor(Math.random()*6),b=4+Math.floor(Math.random()*6);qa=a+b;$("gq").textContent=`What is ${a} + ${b}?`;$("hold").hidden=true;const o=new Set([qa]);while(o.size<4)o.add(qa+Math.floor(Math.random()*9)-4);$("ans").innerHTML=[...o].sort(()=>Math.random()-.5).map(v=>`<button data-a="${v}">${v}</button>`).join("");$("ans").hidden=false}
+$("ans").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;if(+b.dataset.a===qa)show("parent");else show("home")};
+}
+</script>
+</body>
+</html>
